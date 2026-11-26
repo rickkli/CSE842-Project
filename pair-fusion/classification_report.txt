@@ -1,0 +1,14 @@
+Flat RoBERTa with pair fusion: tokenizer(prefix, tail); classifier on [CLS, mean(prefix), mean(tail), |prefix-tail|].
+max_length=512
+              precision    recall  f1-score   support
+
+           0     0.4275    0.8732    0.5740     12330
+           1     0.5156    0.8905    0.6531     12289
+           2     0.7825    0.9845    0.8720     10137
+           3     0.8798    0.2768    0.4212     37170
+           4     0.0982    0.5867    0.1683       225
+           5     0.9651    0.8667    0.9132       510
+
+    accuracy                         0.5856     72661
+   macro avg     0.6114    0.7464    0.6003     72661
+weighted avg     0.7260    0.5856    0.5519     72661
