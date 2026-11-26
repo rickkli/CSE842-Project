@@ -1,0 +1,14 @@
+Hierarchical heads: R0 (0 vs rest), H0 (mixed 4), H2 (initiator), H3a (1 vs 3), H3b (2 vs 5). Inference uses path decoding over six leaves.
+Refined iteration: max_length=512, h0_mixed_weight=8.0.
+              precision    recall  f1-score   support
+
+           0     0.4267    0.8822    0.5752     12330
+           1     0.4714    0.9227    0.6240     12289
+           2     0.7333    0.9873    0.8415     10137
+           3     0.8759    0.1578    0.2674     37170
+           4     0.1040    0.9467    0.1873       225
+           5     0.6169    0.8745    0.7234       510
+
+    accuracy                         0.5333     72661
+   macro avg     0.5380    0.7952    0.5365     72661
+weighted avg     0.7072    0.5333    0.4630     72661
