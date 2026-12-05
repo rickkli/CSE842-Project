@@ -1,0 +1,31 @@
+#!/bin/bash --login
+#SBATCH --job-name=baseline_lr
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=64G
+#SBATCH --time=04:00:00
+#SBATCH --output=baseline_lr-%j.out
+
+set -euo pipefail
+
+module purge
+module load Miniforge3/25.11.0-1
+
+# Activate the pre-created environment.
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate pan-lr
+
+# Prevent numerical libraries from over-subscribing CPU threads.
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export TOKENIZERS_PARALLELISM=false
+
+# Submit from the directory containing the Python script and dataset folder.
+cd "$SLURM_SUBMIT_DIR"
+
+python -u baseline_lr.py \
+    --data-dir pan25-generative-ai-detection-task2-train \
+    --output-dir logistic_regression_pan_task2
